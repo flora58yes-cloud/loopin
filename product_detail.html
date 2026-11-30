@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detail Produk — LoopIn</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/catalog.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="scripts.js"></script>
 
   <style>
     .icon-link.relative {
@@ -20,7 +20,6 @@
       justify-content: center;
     }
 
-/* Toast Notification Styles */
     #toast-notification {
       position: fixed;
       bottom: 30px;
@@ -75,7 +74,6 @@
       display: none !important;
     }
 
-    /* Thumbnail Gallery Styles */
     .thumbnail-scroll {
       display: flex;
       gap: 12px;
@@ -99,6 +97,17 @@
       border-color: var(--deep-charcoal, #232822);
       transform: scale(1.03);
     }
+
+    .cod-point-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: #EBF0EA;
+      border: 1px solid rgba(122, 142, 120, 0.35);
+      font-size: 13px;
+      color: #232822;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -106,9 +115,8 @@
   <!-- HEADER -->
   <header class="main-header">
     <div class="container header-container">
-      
+
       <div class="brand-group">
-        <!-- Tombol Back dengan penanda from=detail -->
         <a href="index.html?from=detail" class="btn-header-back" aria-label="Kembali">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -116,9 +124,8 @@
           </svg>
         </a>
 
-        <!-- Logo LoopIn dengan penanda from=detail -->
         <a href="index.html?from=detail" class="brand-logo">
-          <img src="assets/images/branding/logo.png" alt="LoopIn Logo" class="header-logo-img">
+          <img src="1.png" alt="LoopIn Logo" class="header-logo-img">
           <span class="header-brand-text">LoopIn</span>
         </a>
       </div>
@@ -132,7 +139,7 @@
       </div>
 
       <div class="header-actions">
-        <a href="auth.html?role=seller" class="btn-sell">+ Jual Barang</a>
+        <a href="Ds Seller/trial dashboard.html" class="btn-sell">+ Jual Barang</a>
         <a href="cart.html" class="icon-link relative" aria-label="Keranjang">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -161,7 +168,7 @@
   <!-- MAIN PRODUCT DETAIL -->
   <main class="product-detail-section">
     <div class="container product-detail-layout">
-      
+
       <!-- GALLERY & THUMBNAILS -->
       <div class="product-gallery">
         <div class="main-image-box">
@@ -175,7 +182,7 @@
         <div class="seller-clean-meta">
           <span id="product-seller" class="seller-store">Store</span>
           <span class="dot-sep">&bull;</span>
-          <span id="product-city">Kota</span>
+          <span id="product-city">Kota Surabaya</span>
         </div>
 
         <h1 id="product-title" class="product-detail-title">Nama Produk</h1>
@@ -184,6 +191,12 @@
         <div class="spec-pills">
           <div class="pill">Ukuran: <span id="product-size">-</span></div>
           <div class="pill">Kondisi: <span id="product-condition">-</span></div>
+          <div class="pill">Stok: <span id="product-stock">1</span></div>
+        </div>
+
+        <!-- Info Titik COD yang Ditentukan Seller -->
+        <div class="cod-point-banner">
+          <strong>📍 Titik COD Seller:</strong> <span id="product-cod-point">Area Surabaya (konfirmasi titik temu via chat)</span>
         </div>
 
         <div class="divider"></div>
@@ -223,14 +236,15 @@
   <!-- Toast Notification Elemen -->
   <div id="toast-notification">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber-cheerful, #D4A373)" stroke-width="2.5">
-      polyline points="20 6 9 17 4 12"></polyline>
+      <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span id="toast-msg">Produk berhasil ditambahkan ke keranjang!</span>
   </div>
 
   <!-- SCRIPT RENDER DETAIL PRODUK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./supabase-client.js"></script>
   <script>
-    // Fungsi untuk menampilkan Toast Notification yang elegan
     function showToast(message) {
       const toast = document.getElementById('toast-notification');
       const msgSpan = document.getElementById('toast-msg');
@@ -239,18 +253,103 @@
       msgSpan.textContent = message;
       toast.classList.add('show');
 
-      // Hilangkan otomatis setelah 2.5 detik
       setTimeout(() => {
         toast.classList.remove('show');
       }, 2500);
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      updateCartBadge();
+    function formatRupiah(amount) {
+      return 'Rp ' + (Number(amount) || 0).toLocaleString('id-ID');
+    }
+
+    function isUuid(value) {
+      return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value || ''));
+    }
+
+    async function loadResolvedProduct(productId) {
+      if (isUuid(productId) && window.loopinDb) {
+        const { data, error } = await window.loopinDb
+          .from('products')
+          .select(`
+            *,
+            categories (id, category_name),
+            users:seller_id (id, full_name, store_name, city, address, cod_point, phone_number, qris_image_url, qris_account_name)
+          `)
+          .eq('id', productId)
+          .maybeSingle();
+
+        if (!error && data) {
+          const sellerObj = data.users || {};
+          return {
+            id: data.id,
+            isFromSupabase: true,
+            sellerId: data.seller_id,
+            title: data.product_name,
+            price: Number(data.price) || 0,
+            priceFormatted: formatRupiah(data.price),
+            size: data.size || 'AllSize',
+            condition: data.condition || 'Sangat Baik',
+            stock: Number(data.stock) || 1,
+            seller: sellerObj.store_name || sellerObj.full_name || 'LoopIn Seller',
+            city: sellerObj.city || 'Kota Surabaya',
+            sellerCodPoint: sellerObj.cod_point || sellerObj.address || '',
+            sellerQrisUrl: sellerObj.qris_image_url || null,
+            sellerQrisName: sellerObj.qris_account_name || '',
+            desc: data.description || 'Pakaian preloved terkurasi di area Surabaya.',
+            category: data.categories ? [data.categories.category_name] : ['Katalog'],
+            images: data.image_url ? [data.image_url] : ['Stock Image.png']
+          };
+        }
+      }
+
+      if (typeof productsData !== 'undefined' && productsData[productId]) {
+        const p = productsData[productId];
+        return {
+          id: productId,
+          isFromSupabase: false,
+          sellerId: p.sellerId || null,
+          title: p.title,
+          price: Number(p.price) || 0,
+          priceFormatted: p.priceFormatted || formatRupiah(p.price),
+          size: p.size || 'AllSize',
+          condition: p.condition || 'Sangat Baik',
+          stock: Number(p.stock) || 1,
+          seller: p.seller || 'LoopIn Seller',
+          city: p.city || 'Kota Surabaya',
+          sellerCodPoint: p.codPoint || 'Area Dharmahusada / Kampus B UNAIR, Surabaya',
+          sellerQrisUrl: p.sellerQrisUrl || null,
+          sellerQrisName: p.sellerQrisName || '',
+          desc: p.desc || '',
+          category: Array.isArray(p.category) ? p.category : ['Katalog'],
+          images: p.images && Array.isArray(p.images) ? p.images : (p.image ? [p.image] : ['Stock Image.png'])
+        };
+      }
+
+      return null;
+    }
+
+    async function syncCartItemToSupabase(product, nextQty) {
+      if (!product.isFromSupabase || !window.LoopInAPI) return;
+      const currentUser = window.LoopInAPI.getCurrentUser();
+      if (!currentUser || !currentUser.id) return;
+
+      try {
+        await window.LoopInAPI.addToCart(currentUser.id, product.id, nextQty);
+      } catch (err) {
+        console.error('Gagal menyimpan keranjang ke Supabase:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (typeof updateCartBadge === 'function') {
+        updateCartBadge();
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 120));
 
       const urlParams = new URLSearchParams(window.location.search);
       const productId = urlParams.get('id') || '1';
-      const product = productsData[productId];
+      const product = await loadResolvedProduct(productId);
 
       if (product) {
         document.getElementById('product-title').textContent = product.title;
@@ -258,40 +357,39 @@
         document.getElementById('product-price').textContent = product.priceFormatted;
         document.getElementById('product-size').textContent = product.size.toUpperCase();
         document.getElementById('product-condition').textContent = product.condition;
+        document.getElementById('product-stock').textContent = product.stock;
         document.getElementById('product-seller').textContent = product.seller;
         document.getElementById('product-city').textContent = product.city;
+        document.getElementById('product-cod-point').textContent =
+          product.sellerCodPoint || 'Belum diatur khusus (dapat dikirim via Kurir Instan Surabaya)';
         document.getElementById('product-desc').textContent = product.desc;
-        
-        // ---> TAMBAHKAN / PASTIKAN BAGIAN INI ADA <---
-        // Memaksa tombol chat membawa ID produk dan menyimpannya ke localStorage secara bersamaan
+
         const chatBtn = document.querySelector('.btn-chat-circle');
         if (chatBtn) {
-          chatBtn.href = `chat.html?id=${productId}`;
+          chatBtn.href = `chat.html?id=${encodeURIComponent(product.id)}`;
           chatBtn.addEventListener('click', () => {
             const activeChatData = {
+              id: product.id,
+              sellerId: product.sellerId,
               name: product.title,
               price: product.priceFormatted,
               store: product.seller,
-              img: product.images && product.images.length > 0 ? product.images[0] : (product.image || '')
+              city: product.city,
+              codPoint: product.sellerCodPoint || '',
+              img: product.images[0] || ''
             };
             localStorage.setItem('loopin_active_chat_product', JSON.stringify(activeChatData));
           });
         }
-        // ---------------------------------------------
 
         if (product.category && product.category.length > 0) {
-          document.getElementById('breadcrumb-category').textContent = product.category[0].charAt(0).toUpperCase() + product.category[0].slice(1);
+          document.getElementById('breadcrumb-category').textContent =
+            product.category[0].charAt(0).toUpperCase() + product.category[0].slice(1);
         }
 
         const mainImg = document.getElementById('main-product-img');
         const thumbContainer = document.getElementById('thumbnail-container');
-        
-        let imageList = [];
-        if (product.images && Array.isArray(product.images)) {
-          imageList = product.images;
-        } else if (product.image) {
-          imageList = [product.image];
-        }
+        const imageList = product.images || [];
 
         if (imageList.length > 0) {
           mainImg.src = imageList[0];
@@ -300,11 +398,11 @@
             imageList.forEach((imgSrc, index) => {
               const thumb = document.createElement('img');
               thumb.src = imgSrc;
-              thumb.className = index === 0 ? "thumb-img active-thumb" : "thumb-img";
-              
+              thumb.className = index === 0 ? 'thumb-img active-thumb' : 'thumb-img';
+
               thumb.addEventListener('click', () => {
                 mainImg.src = imgSrc;
-                document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active-thumb'));
+                document.querySelectorAll('.thumb-img').forEach((t) => t.classList.remove('active-thumb'));
                 thumb.classList.add('active-thumb');
               });
 
@@ -313,57 +411,61 @@
           }
         }
 
-        // Tombol Tambah ke Keranjang (Menggunakan Toast)
+        const buildCartEntry = (qty) => ({
+          id: product.id,
+          isFromSupabase: product.isFromSupabase,
+          sellerId: product.sellerId,
+          title: product.title,
+          price: product.price,
+          priceFormatted: product.priceFormatted,
+          size: product.size,
+          condition: product.condition,
+          stock: product.stock,
+          seller: product.seller,
+          city: product.city,
+          sellerCodPoint: product.sellerCodPoint || '',
+          sellerQrisUrl: product.sellerQrisUrl,
+          sellerQrisName: product.sellerQrisName,
+          image: imageList[0] || '',
+          qty
+        });
+
         const addCartBtn = document.getElementById('btn-add-cart');
         if (addCartBtn) {
-          addCartBtn.addEventListener('click', () => {
+          addCartBtn.addEventListener('click', async () => {
             let cart = JSON.parse(localStorage.getItem('loopin_cart')) || [];
-            const existingItem = cart.find(item => item.id === productId);
+            const existingItem = cart.find((item) => String(item.id) === String(product.id));
+            let targetQty = 1;
 
             if (existingItem) {
-              existingItem.qty = (parseInt(existingItem.qty) || 1) + 1;
+              targetQty = Math.min(product.stock || 99, (parseInt(existingItem.qty) || 1) + 1);
+              existingItem.qty = targetQty;
             } else {
-              cart.push({
-                id: productId,
-                title: product.title,
-                price: product.price,
-                priceFormatted: product.priceFormatted,
-                size: product.size,
-                condition: product.condition,
-                seller: product.seller,
-                image: imageList[0] || '',
-                qty: 1
-              });
+              cart.push(buildCartEntry(1));
             }
 
             localStorage.setItem('loopin_cart', JSON.stringify(cart));
-            updateCartBadge();
-            showToast("Berhasil ditambahkan ke keranjang!");
+            await syncCartItemToSupabase(product, targetQty);
+
+            if (typeof updateCartBadge === 'function') {
+              updateCartBadge();
+            }
+            showToast('Berhasil ditambahkan ke keranjang!');
           });
         }
 
-        // Tombol Beli Sekarang
         const buyNowBtn = document.getElementById('btn-buy-now');
         if (buyNowBtn) {
-          buyNowBtn.addEventListener('click', () => {
+          buyNowBtn.addEventListener('click', async () => {
             let cart = JSON.parse(localStorage.getItem('loopin_cart')) || [];
-            const existingItem = cart.find(item => item.id === productId);
+            const existingItem = cart.find((item) => String(item.id) === String(product.id));
 
             if (!existingItem) {
-              cart.push({
-                id: productId,
-                title: product.title,
-                price: product.price,
-                priceFormatted: product.priceFormatted,
-                size: product.size,
-                condition: product.condition,
-                seller: product.seller,
-                image: imageList[0] || '',
-                qty: 1
-              });
+              cart.push(buildCartEntry(1));
               localStorage.setItem('loopin_cart', JSON.stringify(cart));
+              await syncCartItemToSupabase(product, 1);
             }
-            
+
             window.location.href = 'cart.html';
           });
         }
@@ -377,3 +479,5 @@
       }
     });
   </script>
+</body>
+</html>
