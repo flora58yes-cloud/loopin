@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -64,7 +64,7 @@
   <header class="bg-sage text-white sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        
+
         <!-- Brand Group & Back Button Konsisten -->
         <div class="flex items-center gap-3">
           <a href="index.html#katalog" class="p-1.5 text-white hover:opacity-80 transition-opacity flex items-center justify-center" aria-label="Kembali ke Katalog">
@@ -75,7 +75,7 @@
           </a>
 
           <a href="index.html" class="flex items-center gap-2 group">
-            <img src="assets/images/branding/logo.png" alt="LoopIn Logo" class="h-8 w-auto brightness-0 invert">
+            <img src="1.png" alt="LoopIn Logo" class="h-8 w-auto brightness-0 invert">
             <span class="font-serif text-2xl font-bold tracking-tight block leading-none">LoopIn</span>
           </a>
         </div>
@@ -92,7 +92,7 @@
   <!-- MAIN AUTH CONTAINER -->
   <main class="flex-1 flex items-center justify-center py-10 px-4 sm:px-6">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-taupe overflow-hidden my-auto transition-all">
-      
+
       <!-- Card Top Header Banner -->
       <div class="bg-sage p-6 text-white text-center relative overflow-hidden">
         <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
@@ -101,10 +101,10 @@
 
         <!-- Tab Switcher -->
         <div class="flex bg-charcoal/20 p-1 rounded-xl mt-6 border border-white/15">
-          <button id="tab-login" onclick="switchTab('login')" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all bg-white text-charcoal shadow-sm">
+          <button type="button" id="tab-login" onclick="switchTab('login')" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all bg-white text-charcoal shadow-sm">
             Masuk
           </button>
-          <button id="tab-register" onclick="switchTab('register')" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all text-white/80 hover:text-white">
+          <button type="button" id="tab-register" onclick="switchTab('register')" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all text-white/80 hover:text-white">
             Daftar Akun
           </button>
         </div>
@@ -112,12 +112,12 @@
 
       <!-- Card Body Forms -->
       <div class="p-6 sm:p-8">
-        
+
         <!-- ==================== FORM LOGIN ==================== -->
         <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
             <label for="login-identifier" class="block text-xs font-semibold text-charcoal mb-1">Email atau No. Telepon</label>
-            <input type="text" id="login-identifier" required placeholder="Masukkan Email atau No Telepon" 
+            <input type="text" id="login-identifier" required placeholder="Masukkan Email atau No Telepon"
                    class="w-full px-4 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal">
           </div>
 
@@ -127,7 +127,7 @@
               <a href="#" onclick="forgotPassword(event)" class="text-[11px] text-sage hover:underline font-medium">Lupa kata sandi?</a>
             </div>
             <div class="relative">
-              <input type="password" id="login-password" required placeholder="••••••••" 
+              <input type="password" id="login-password" required placeholder="••••••••"
                      class="w-full px-4 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal pr-10">
               <button type="button" onclick="togglePassword('login-password', 'eye-icon-login')" class="absolute right-3 top-2.5 text-charcoal-muted hover:text-charcoal" aria-label="Lihat kata sandi">
                 <svg id="eye-icon-login" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -162,19 +162,19 @@
         <form id="form-register" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
           <div>
             <label for="reg-name" class="block text-xs font-semibold text-charcoal mb-1">Nama Lengkap</label>
-            <input type="text" id="reg-name" required placeholder="Nama" 
+            <input type="text" id="reg-name" required placeholder="Nama"
                    class="w-full px-4 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal">
           </div>
 
           <div>
             <label for="reg-email" class="block text-xs font-semibold text-charcoal mb-1">Alamat Email</label>
-            <input type="email" id="reg-email" required placeholder="Email" 
+            <input type="email" id="reg-email" required placeholder="Email"
                    class="w-full px-4 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal">
           </div>
 
           <div>
             <label for="reg-phone" class="block text-xs font-semibold text-charcoal mb-1">No. WhatsApp / Telepon</label>
-            <input type="tel" id="reg-phone" required placeholder="+62" 
+            <input type="tel" id="reg-phone" required placeholder="+62"
                    class="w-full px-4 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal">
           </div>
 
@@ -182,7 +182,7 @@
             <div>
               <label for="reg-pass" class="block text-xs font-semibold text-charcoal mb-1">Kata Sandi</label>
               <div class="relative">
-                <input type="password" id="reg-pass" required minlength="6" placeholder="Min. 6 Karakter" 
+                <input type="password" id="reg-pass" required minlength="6" placeholder="Min. 6 Karakter"
                        class="w-full px-3.5 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal pr-9">
                 <button type="button" onclick="togglePassword('reg-pass', 'eye-icon-reg1')" class="absolute right-2.5 top-2.5 text-charcoal-muted hover:text-charcoal" aria-label="Lihat kata sandi">
                   <svg id="eye-icon-reg1" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -193,7 +193,7 @@
             <div>
               <label for="reg-confirm" class="block text-xs font-semibold text-charcoal mb-1">Konfirmasi Sandi</label>
               <div class="relative">
-                <input type="password" id="reg-confirm" required minlength="6" placeholder="Ulangi Sandi" 
+                <input type="password" id="reg-confirm" required minlength="6" placeholder="Ulangi Sandi"
                        class="w-full px-3.5 py-2.5 text-sm bg-oatmeal border border-taupe rounded-xl focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all text-charcoal pr-9">
                 <button type="button" onclick="togglePassword('reg-confirm', 'eye-icon-reg2')" class="absolute right-2.5 top-2.5 text-charcoal-muted hover:text-charcoal" aria-label="Lihat konfirmasi kata sandi">
                   <svg id="eye-icon-reg2" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -234,8 +234,39 @@
     </div>
   </footer>
 
+  <!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Supabase connection -->
+<script type="module" src="./supabase-client.js"></script>
   <!-- JAVASCRIPT CONTROLLERS -->
   <script>
+    const SUPABASE_URL_FALLBACK = 'https://lairtccqnlzpxxokoxlu.supabase.co';
+    const SUPABASE_ANON_KEY_FALLBACK = 'sb_publishable_iMSu7M9fovQFn2zuX9NGXA_5BM7mMpK';
+
+    function getClient() {
+      if (typeof supabaseClient !== 'undefined' && supabaseClient) return supabaseClient;
+      if (typeof db !== 'undefined' && db) return db;
+      if (window.supabase && SUPABASE_ANON_KEY_FALLBACK !== 'TEMPEL_ANON_OR_PUBLISHABLE_KEY_KAMU_DI_SINI') {
+        window.__loopinClient = window.__loopinClient || window.supabase.createClient(SUPABASE_URL_FALLBACK, SUPABASE_ANON_KEY_FALLBACK);
+        return window.__loopinClient;
+      }
+      return null;
+    }
+
+    async function hashPassword(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(plainText);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
+    function saveSession(user) {
+      localStorage.setItem('loopin_current_user', JSON.stringify(user));
+    }
+
     function switchTab(tab) {
       const tabLogin = document.getElementById('tab-login');
       const tabRegister = document.getElementById('tab-register');
@@ -270,88 +301,103 @@
 
     async function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const pass = document.getElementById('login-pass').value;
 
-      try {
-        const apiUrl = (window.location.port === '5000' || window.location.origin.includes('localhost:5000'))
-          ? '/api/auth/login'
-          : 'http://localhost:5000/api/auth/login';
+      const identifier = document.getElementById('login-identifier').value.trim();
+      const password = document.getElementById('login-password').value;
+      const client = getClient();
 
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password: pass })
-        });
-        const data = await res.json();
-        if (data.success) {
-          localStorage.setItem('loopin_user', JSON.stringify(data.user));
-        }
-      } catch (err) {
-        // Fallback mode offline
+      if (!client) {
+        showToast('Koneksi Supabase belum terpasang di js/supabase.js', 'error');
+        return;
       }
 
-      showToast('Selamat datang kembali! Mengalihkan ke katalog... 🛍️', 'success');
+      const passwordHash = await hashPassword(password);
+      const { data, error } = await client
+        .from('users')
+        .select('*')
+        .or(`email.eq.${identifier.toLowerCase()},phone_number.eq.${identifier}`)
+        .eq('password_hash', passwordHash)
+        .maybeSingle();
+
+      if (error || !data) {
+        showToast('Login gagal: Email/No. HP atau kata sandi tidak sesuai.', 'error');
+        return;
+      }
+
+      saveSession(data);
+      showToast('Login berhasil! Selamat datang di LoopIn.', 'success');
+
       setTimeout(() => {
-        const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'tracking.html';
-        window.location.href = redirectTo;
-      }, 1200);
+        window.location.href = 'index.html';
+      }, 1000);
     }
 
     async function handleRegister(e) {
       e.preventDefault();
-      const name = document.getElementById('reg-name').value;
-      const email = document.getElementById('reg-email').value;
-      const pass = document.getElementById('reg-pass').value;
-      const confirm = document.getElementById('reg-confirm').value;
 
-      if (pass !== confirm) {
+      const fullName = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const password = document.getElementById('reg-pass').value;
+      const confirmPassword = document.getElementById('reg-confirm').value;
+
+      if (password.length < 6) {
+        showToast('Kata sandi minimal 6 karakter!', 'error');
+        return;
+      }
+
+      if (password !== confirmPassword) {
         showToast('Konfirmasi kata sandi tidak cocok!', 'error');
         return;
       }
 
-      try {
-        const apiUrl = (window.location.port === '5000' || window.location.origin.includes('localhost:5000'))
-          ? '/api/auth/register'
-          : 'http://localhost:5000/api/auth/register';
-
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password: pass })
-        });
-        const data = await res.json();
-        if (data.success) {
-          localStorage.setItem('loopin_user', JSON.stringify(data.user));
-        }
-      } catch (err) {
-        // Fallback mode offline
+      const client = getClient();
+      if (!client) {
+        showToast('Koneksi Supabase belum terpasang di js/supabase.js', 'error');
+        return;
       }
 
+      const passwordHash = await hashPassword(password);
+      const { data, error } = await client
+        .from('users')
+        .insert([
+          {
+            full_name: fullName,
+            email: email,
+            phone_number: phone,
+            password_hash: passwordHash,
+            city: 'Kota Surabaya'
+          }
+        ])
+        .select()
+        .single();
+
+      if (error) {
+        showToast('Pendaftaran gagal: ' + error.message, 'error');
+        return;
+      }
+
+      saveSession(data);
       showToast('Pendaftaran berhasil! Akun LoopIn Anda siap digunakan. 🎉', 'success');
+
       setTimeout(() => {
-        const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'tracking.html';
-        window.location.href = redirectTo;
+        window.location.href = 'index.html';
       }, 1200);
     }
 
     function socialLogin(provider) {
-      showToast(`Menghubungkan akun dengan ${provider}...`, 'info');
-      setTimeout(() => {
-        const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'tracking.html';
-        window.location.href = redirectTo;
-      }, 1500);
+      showToast(`Login ${provider} belum diaktifkan untuk simulasi UAS. Silakan pakai Email/No. HP.`, 'info');
     }
 
     function forgotPassword(e) {
       e.preventDefault();
-      showToast('Instruksi pemulihan telah dikirim ke email Anda.', 'info');
+      showToast('Untuk simulasi UAS, silakan hubungi admin atau daftar akun baru.', 'info');
     }
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      
+
       let bgColor = 'bg-charcoal text-white';
       if (type === 'success') bgColor = 'bg-sage text-white';
       if (type === 'error') bgColor = 'bg-rose-700 text-white';
@@ -360,7 +406,7 @@
       toast.className = `${bgColor} px-4 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center justify-between gap-3 pointer-events-auto border border-white/20 mb-2 toast-slide`;
       toast.innerHTML = `
         <span>${message}</span>
-        <button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">&times;</button>
+        <button type="button" onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">&times;</button>
       `;
 
       container.appendChild(toast);
