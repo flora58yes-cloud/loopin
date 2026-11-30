@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="style.css">
 
   <style>
     .icon-link.relative {
@@ -61,7 +61,7 @@
       </div>
 
       <div class="welcome-image-col">
-        <img src="assets/images/branding/hero-banner.png" alt="Preloved Fashion Bundle" class="welcome-stock-img">
+        <img src="Stock Image.png" alt="Preloved Fashion Bundle" class="welcome-stock-img">
       </div>
     </div>
   </section>
@@ -83,7 +83,7 @@
           <div class="choice-desc">Discover pieces you love.</div>
         </a>
 
-        <!-- Tombol Sell (Menuju Dashboard / Halaman Jual Barang) -->
+        <!-- Tombol Sell (Menuju Halaman Akun / Jual Barang) -->
         <a href="auth.html" class="choice-card choice-sell">
           <div class="choice-title">Sell</div>
           <div class="choice-desc">Give unused clothes a new home.</div>
@@ -96,7 +96,7 @@
   <header class="main-header" id="katalog">
     <div class="container header-container">
       <a href="index.html" class="brand-logo">
-        <img src="assets/images/branding/logo.png" alt="LoopIn Logo" class="header-logo-img">
+        <img src="1.png" alt="LoopIn Logo" class="header-logo-img">
         <span class="header-brand-text">LoopIn</span>
       </a>
 
@@ -109,7 +109,7 @@
       </div>
 
       <div class="header-actions">
-        <a href="auth.html?role=seller" class="btn-sell">+ Jual Barang</a>
+        <a href="auth.html" class="btn-sell">+ Jual Barang</a>
         
         <a href="cart.html" class="icon-link relative" aria-label="Keranjang">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -120,18 +120,12 @@
           <span id="cart-badge" class="hidden">0</span>
         </a>
 
-        <div id="nav-user-guest">
-          <a href="auth.html" class="icon-link" aria-label="Akun Saya">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </a>
-        </div>
-        <div id="nav-user-loggedin" style="display: none; align-items: center; gap: 0.5rem;">
-          <a href="tracking.html" id="nav-username" style="font-size: 0.85rem; font-weight: 500; color: inherit; text-decoration: none;"></a>
-          <button onclick="navLogout()" style="font-size: 0.75rem; color: #D4A373; font-weight: 600; background: none; border: none; cursor: pointer;">Keluar</button>
-        </div>
+        <a href="auth.html" id="header-account-link" class="icon-link" aria-label="Akun Saya">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
       </div>
     </div>
 
@@ -141,7 +135,6 @@
         <a href="#katalog" class="nav-item" onclick="filterSuperSale()">Super Sale</a>
         <a href="#katalog" class="nav-item" onclick="filterPenjualTerdekat()">Seller Near You</a>
         <a href="#katalog" class="nav-item" onclick="showAboutUs()">About Us</a>
-        <a href="tracking.html" class="nav-item">Lacak Pesanan</a>
       </div>
     </nav>
   </header>
@@ -167,10 +160,10 @@
         <div class="filter-group">
           <h4 class="filter-subtitle">Ukuran</h4>
           <div class="size-grid">
-            <button class="size-btn">AllSize</button>
-            <button class="size-btn">S</button>
-            <button class="size-btn">M</button>
-            <button class="size-btn">L</button>
+            <button type="button" class="size-btn">AllSize</button>
+            <button type="button" class="size-btn">S</button>
+            <button type="button" class="size-btn">M</button>
+            <button type="button" class="size-btn">L</button>
           </div>
         </div>
 
@@ -196,12 +189,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=1">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/1.jpg" alt="Cream Knit Outerwear">
+                <img src="Katalog Photo/1.JPG" alt="Cream Knit Outerwear">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Cream Knit Cardigan</h3>
@@ -215,12 +208,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=2">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/2.jpg" alt="Floral Off-Shoulder Top">
+                <img src="Katalog Photo/2.JPG" alt="Floral Off-Shoulder Top">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Floral Off-Shoulder Top</h3>
@@ -234,12 +227,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=3">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/3.jpg" alt="Textured Knit Sweater">
+                <img src="Katalog Photo/3.JPG" alt="Textured Knit Sweater">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Textured Knit Sweater</h3>
@@ -253,12 +246,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=4">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/4.1.jpg" alt="Chocolate Brown Blouse">
+                <img src="Katalog Photo/4.1.JPG" alt="Chocolate Brown Blouse">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Chocolate Brown Blouse</h3>
@@ -272,12 +265,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=5">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/5.jpg" alt="Patterned Skirt">
+                <img src="Katalog Photo/5.JPG" alt="Patterned Skirt">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Patterned Blue Skirt</h3>
@@ -291,12 +284,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=6">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/6.jpg" alt="Olive Green Button Top">
+                <img src="Katalog Photo/6.JPG" alt="Olive Green Button Top">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Olive Casual Top</h3>
@@ -310,12 +303,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=7">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/7.jpg" alt="Beige Utility Dress">
+                <img src="Katalog Photo/7.JPG" alt="Beige Utility Dress">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Beige Utility Dress</h3>
@@ -329,12 +322,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=8">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/8.jpg" alt="Vintage Floral Long Dress">
+                <img src="Katalog Photo/8.JPG" alt="Vintage Floral Long Dress">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Vintage Floral Long Dress</h3>
@@ -348,12 +341,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=9">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/9.jpg" alt="Classic Striped Shirt">
+                <img src="Katalog Photo/9.JPG" alt="Classic Striped Shirt">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Classic Striped Shirt</h3>
@@ -367,12 +360,12 @@
           <article class="product-card">
             <a href="product_detail.html?id=10">
               <div class="card-img-box">
-                <button class="wishlist-btn" aria-label="Favorit">
+                <button type="button" class="wishlist-btn" aria-label="Favorit">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                   </svg>
                 </button>
-                <img src="assets/images/catalog/10.jpg" alt="Plaid Oversized Flannel">
+                <img src="Katalog Photo/10.JPG" alt="Plaid Oversized Flannel">
               </div>
               <div class="card-info">
                 <h3 class="item-title">Plaid Oversized Flannel</h3>
@@ -394,8 +387,25 @@
     </div>
   </footer>
 
-  <script src="assets/js/catalog.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="./supabase-client.js"></script>
+  <script src="scripts.js"></script>
+
   <script>
+    function syncAccountLink() {
+      const link = document.getElementById('header-account-link');
+      if (!link) return;
+      const currentUser = JSON.parse(localStorage.getItem('loopin_current_user') || 'null');
+      if (currentUser && currentUser.id) {
+        link.href = 'profile-tracking.html';
+        link.setAttribute('aria-label', 'Profil & Lacak Paket');
+        link.title = `Akun: ${currentUser.full_name || 'Profil Saya'}`;
+      } else {
+        link.href = 'auth.html';
+        link.setAttribute('aria-label', 'Masuk / Daftar Akun');
+      }
+    }
+
     function updateCartBadge() {
       const cart = JSON.parse(localStorage.getItem('loopin_cart')) || [];
       const badge = document.getElementById('cart-badge');
@@ -410,26 +420,7 @@
       }
     }
 
-    function navLogout() {
-      localStorage.removeItem('loopin_user');
-      localStorage.removeItem('loopin_cart');
-      window.location.reload();
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      updateCartBadge();
-
-      // Cek status login
-      const user = JSON.parse(localStorage.getItem('loopin_user') || 'null');
-      if (user) {
-        const guestEl = document.getElementById('nav-user-guest');
-        const loggedInEl = document.getElementById('nav-user-loggedin');
-        const nameEl = document.getElementById('nav-username');
-        if (guestEl) guestEl.style.display = 'none';
-        if (loggedInEl) loggedInEl.style.display = 'flex';
-        if (nameEl) nameEl.textContent = 'Hi, ' + (user.name || user.username || 'Kamu');
-      }
-
+    function handleNavigationFromDetail() {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('from') === 'detail') {
         const welcomeScreen = document.querySelector('.welcome-screen');
@@ -441,6 +432,91 @@
           katalogSection.scrollIntoView({ behavior: 'instant' });
         }
       }
+    }
+
+    async function hydrateCatalogFromSupabase() {
+      if (!window.LoopInAPI || typeof window.LoopInAPI.getProducts !== 'function') {
+        return;
+      }
+
+      try {
+        const [categories, products] = await Promise.all([
+          window.LoopInAPI.getCategories(),
+          window.LoopInAPI.getProducts(true)
+        ]);
+
+        window.loopinSupabaseCategories = categories || [];
+        window.loopinSupabaseProducts = (products || []).filter((item) => Number(item.stock) > 0);
+
+        if (typeof window.renderSupabaseCatalog === 'function') {
+          window.renderSupabaseCatalog(window.loopinSupabaseProducts, window.loopinSupabaseCategories);
+        }
+      } catch (err) {
+        console.error('Gagal mengambil data katalog dari Supabase:', err);
+      }
+    }
+
+    async function submitLoopInNewProduct({
+      categoryId,
+      productName,
+      description,
+      size,
+      condition,
+      price,
+      stock,
+      storeName,
+      city,
+      imageFile
+    }) {
+      if (!window.LoopInAPI) {
+        throw new Error('Koneksi Supabase belum siap.');
+      }
+
+      const currentUser = window.LoopInAPI.getCurrentUser();
+      if (!currentUser || !currentUser.id) {
+        alert('Silakan masuk atau daftar akun dulu sebelum menjual barang.');
+        window.location.href = 'auth.html';
+        return null;
+      }
+
+      if (storeName && storeName.trim() && storeName.trim() !== currentUser.store_name) {
+        await window.LoopInAPI.updateStoreAndProfile(currentUser.id, {
+          full_name: currentUser.full_name,
+          phone_number: currentUser.phone_number,
+          store_name: storeName.trim(),
+          city: (city && city.trim()) || currentUser.city || 'Kota Surabaya',
+          address: currentUser.address || '',
+          qris_account_name: currentUser.qris_account_name || '',
+          qris_image_url: currentUser.qris_image_url || null
+        });
+      }
+
+      const createdProduct = await window.LoopInAPI.createProduct(
+        {
+          seller_id: currentUser.id,
+          category_id: categoryId || null,
+          product_name: productName,
+          description,
+          size,
+          condition,
+          price,
+          stock
+        },
+        imageFile || null
+      );
+
+      await hydrateCatalogFromSupabase();
+      return createdProduct;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncAccountLink();
+      updateCartBadge();
+      handleNavigationFromDetail();
+
+      setTimeout(() => {
+        hydrateCatalogFromSupabase();
+      }, 150);
     });
   </script>
 </body>
