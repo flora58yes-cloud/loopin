@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoopIn Seller Centre — Dashboard Penjual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="css/loopin-style.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleMobileSidebar(false)"></div>
+
+  <header class="seller-topbar">
+    <div class="topbar-left">
+      <button id="mobile-menu-btn" class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Buka Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="seller-dashboard.html" class="brand-lockup">
+        <svg class="brand-svg" viewBox="0 0 120 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M51 31C51 20.5 67 20.5 67 31C67 36.2 63.2 40 59.5 43.2L68.5 51.8" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M47 72.5C41.8 77.2 33.8 78.6 26.8 75.5C17.2 71.2 13.5 59.5 18.2 50.2C22.9 40.9 34.8 37.8 44 43.5C47.5 45.7 51.2 49.4 55 53.2L64.2 62.2" stroke="#D9E2D7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M68.5 51.8C73.8 46.2 82.2 44.5 89.8 47.8C99.5 52 103.5 63.8 98.8 73.2C94.1 82.6 82.2 85.8 72.8 80.2C69.2 78.1 65.5 74.2 61.5 70.2L51.5 60.4" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">LoopIn <small>Seller Centre</small></span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-profile-pill" onclick="switchSellerTab('profile')">
+        <span class="avatar-dot" id="topbar-avatar">LT</span>
+        <span id="topbar-store-name">lovedbythia</span>
+      </button>
+    </div>
+  </header>
+<!-- ==================== VIEW 1: DASHBOARD SELLER ==================== -->
+  <div id="view-seller" class="seller-shell">
+    <!-- SIDEBAR KIRI VERTIKAL -->
+    <aside id="seller-sidebar" class="seller-sidebar">
+      <div>
+        <p class="sidebar-label">MENU PENJUAL</p>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="overview" onclick="switchSellerTab('overview')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Overview</span>
+          </button>
+
+          <button class="nav-item" data-tab="products" onclick="switchSellerTab('products')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"></path>
+            </svg>
+            <span>Produk</span>
+            <span class="nav-badge" id="nav-badge-products">0</span>
+          </button>
+
+          <button class="nav-item" data-tab="orders" onclick="switchSellerTab('orders')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span>Pesanan</span>
+            <span class="nav-badge amber" id="nav-badge-orders">0</span>
+          </button>
+
+          <button class="nav-item" data-tab="finance" onclick="switchSellerTab('finance')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <span>Keuangan</span>
+          </button>
+
+          <button class="nav-item" data-tab="promotion" onclick="switchSellerTab('promotion')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>Promosi</span>
+          </button>
+
+          <button class="nav-item" data-tab="qris" onclick="switchSellerTab('qris')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"></path>
+            </svg>
+            <span>Pengaturan QRIS</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item profile-nav-item" data-tab="profile" onclick="switchSellerTab('profile')">
+          <div class="seller-mini-avatar" id="sidebar-avatar">LT</div>
+          <div class="seller-mini-info">
+            <strong id="sidebar-store-name">lovedbythia</strong>
+            <small id="sidebar-store-email">lovedbythia@loopin.id</small>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="seller-main">
+      <!-- 1. OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Overview & Performa Toko</h1>
+            <p class="page-subtitle">Grafik pemasukan, pengeluaran, serta daftar produk terlaris yang tersinkronisasi real-time.</p>
+          </div>
+          <div class="filter-pills">
+            <select id="chart-period-select" class="loopin-select" onchange="updateOverviewCharts()">
+              <option value="7d">7 Hari Terakhir</option>
+              <option value="30d" selected>30 Hari Terakhir</option>
+              <option value="year">Tahun Ini (2026)</option>
+            </select>
+            <select id="chart-metric-select" class="loopin-select" onchange="updateOverviewCharts()">
+              <option value="cashflow" selected>Pemasukan vs Pengeluaran</option>
+              <option value="orders">Tren Jumlah Pesanan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Pemasukan</span>
+            <h3 class="kpi-value" id="kpi-income">Rp 0</h3>
+            <span class="kpi-trend positive">Termasuk pesanan terkonfirmasi</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Pengeluaran</span>
+            <h3 class="kpi-value" id="kpi-expense">Rp 0</h3>
+            <span class="kpi-trend">Subsidi voucher & operasional</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Laba Bersih Toko</span>
+            <h3 class="kpi-value sage-text" id="kpi-net">Rp 0</h3>
+            <span class="kpi-trend positive">Siap dikelola di Keuangan</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Perlu Dikirim</span>
+            <h3 class="kpi-value amber-text" id="kpi-pending-ship">0</h3>
+            <span class="kpi-trend">Menunggu proses kurir</span>
+          </div>
+        </div>
+
+        <div class="overview-charts-grid">
+          <div class="card-panel">
+            <div class="card-header-flex">
+              <div>
+                <h2 class="card-title" id="main-chart-title">Grafik Pemasukan & Pengeluaran</h2>
+                <p class="card-desc">Berubah dinamis mengikuti periode & transaksi masuk.</p>
+              </div>
+              <span class="badge-sage">Real-time Sync</span>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="performanceChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-header-flex">
+              <div>
+                <h2 class="card-title">Produk Terlaris</h2>
+                <p class="card-desc">Unit terjual terbanyak di toko Anda</p>
+              </div>
+            </div>
+            <div class="canvas-wrapper-small">
+              <canvas id="topProductsChart"></canvas>
+            </div>
+            <div id="top-products-list" class="top-products-ranking"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PRODUK -->
+      <section id="tab-products" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Manajemen Produk</h1>
+            <p class="page-subtitle">Upload produk baru, kelola tab Live & Habis (otomatis dari stok), arsipkan, edit, atau hapus.</p>
+          </div>
+          <button class="btn-primary" onclick="openProductModal()">+ Upload Produk Baru</button>
+        </div>
+
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-prod-filter="live" onclick="filterProducts('live', this)">
+            Live (<span id="count-prod-live">0</span>)
+          </button>
+          <button class="subtab-btn" data-prod-filter="soldout" onclick="filterProducts('soldout', this)">
+            Habis (<span id="count-prod-soldout">0</span>)
+          </button>
+          <button class="subtab-btn" data-prod-filter="archived" onclick="filterProducts('archived', this)">
+            Arsip (<span id="count-prod-archived">0</span>)
+          </button>
+        </div>
+
+        <div id="seller-products-grid" class="seller-products-grid"></div>
+      </section>
+
+      <!-- 3. PESANAN -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Pesanan Toko</h1>
+            <p class="page-subtitle">Kelola pesanan berdasarkan status, lacak paket (J&T, JNE, Lion Parcel), dan terbitkan Invoice PDF.</p>
+          </div>
+        </div>
+
+        <div class="subtab-bar scrollable">
+          <button class="subtab-btn active" data-order-status="all" onclick="setOrderTab('all', this)">Semua</button>
+          <button class="subtab-btn" data-order-status="unpaid" onclick="setOrderTab('unpaid', this)">Belum Bayar (<span id="cnt-unpaid">0</span>)</button>
+          <button class="subtab-btn" data-order-status="to_ship" onclick="setOrderTab('to_ship', this)">Perlu Dikirim (<span id="cnt-toship">0</span>)</button>
+          <button class="subtab-btn" data-order-status="shipping" onclick="setOrderTab('shipping', this)">Dikirim (<span id="cnt-shipping">0</span>)</button>
+          <button class="subtab-btn" data-order-status="completed" onclick="setOrderTab('completed', this)">Selesai (<span id="cnt-completed">0</span>)</button>
+          <button class="subtab-btn" data-order-status="cancelled" onclick="setOrderTab('cancelled', this)">Pembatalan (<span id="cnt-cancelled">0</span>)</button>
+          <button class="subtab-btn" data-order-status="returned" onclick="setOrderTab('returned', this)">Pengembalian (<span id="cnt-returned">0</span>)</button>
+          <button class="subtab-btn" data-order-status="failed" onclick="setOrderTab('failed', this)">Gagal (<span id="cnt-failed">0</span>)</button>
+        </div>
+
+        <div id="order-subfilter-bar" class="order-subfilter-bar hidden"></div>
+        <div id="orders-list-container" class="orders-list-container"></div>
+      </section>
+
+      <!-- 4. KEUANGAN -->
+      <section id="tab-finance" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Keuangan Toko</h1>
+            <p class="page-subtitle">Pantau saldo tersedia, penghasilan tertahan, rincian mutasi, dan penarikan dana.</p>
+          </div>
+          <button class="btn-primary" onclick="openWithdrawModal()">Tarik Dana</button>
+        </div>
+
+        <div class="finance-summary-grid">
+          <div class="finance-hero-card">
+            <span class="finance-label">Saldo Dapat Ditarik</span>
+            <h2 class="finance-amount" id="finance-withdrawable">Rp 0</h2>
+            <p class="finance-note">Tersedia untuk pencairan ke rekening bank terdaftar.</p>
+          </div>
+          <div class="card-panel">
+            <span class="kpi-label">Penghasilan Tertahan (Dalam Pengiriman)</span>
+            <h3 class="kpi-value" id="finance-pending">Rp 0</h3>
+            <p class="card-desc">Otomatis cair ke saldo aktif saat pesanan berstatus Selesai.</p>
+          </div>
+          <div class="card-panel">
+            <span class="kpi-label">Total Penarikan Berhasil</span>
+            <h3 class="kpi-value sage-text" id="finance-withdrawn">Rp 0</h3>
+            <p class="card-desc">Rekening tujuan: BCA •••• 8821 (a.n. Thia Putri)</p>
+          </div>
+        </div>
+
+        <div class="card-panel" style="margin-top: 22px;">
+          <h2 class="card-title" style="margin-bottom: 14px;">Rincian Penghasilan & Mutasi</h2>
+          <div class="table-responsive">
+            <table class="loopin-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan / ID Pesanan</th>
+                  <th>Tipe</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="finance-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PROMOSI -->
+      <section id="tab-promotion" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Promosi & Voucher Toko</h1>
+            <p class="page-subtitle">Buat, edit, dan hapus voucher diskon yang langsung aktif di Halaman Pembayaran.</p>
+          </div>
+          <button class="btn-primary" onclick="openPromoModal()">+ Buat Voucher / Promosi</button>
+        </div>
+        <div id="promo-cards-grid" class="promo-cards-grid"></div>
+      </section>
+
+      <!-- 6. PENGATURAN QRIS SELLER -->
+      <section id="tab-qris" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Pengaturan QRIS Seller</h1>
+            <p class="page-subtitle">Unggah kode QRIS toko Anda agar otomatis ditampilkan kepada pembeli saat memilih pembayaran QRIS.</p>
+          </div>
+        </div>
+
+        <div class="qris-grid">
+          <div class="card-panel">
+            <h2 class="card-title" style="margin-bottom: 14px;">Unggah & Konfigurasi QRIS</h2>
+            <form onsubmit="saveQrisSettings(event)" class="form-grid-2" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label>Nama Merchant QRIS *</label>
+                <input type="text" id="qris-merchant-name" class="loopin-input" value="LoopIn — lovedbythia" required />
+              </div>
+              <div class="form-group">
+                <label>NMID / ID Merchant *</label>
+                <input type="text" id="qris-nmid" class="loopin-input" value="ID102600889124" required />
+              </div>
+              <div class="form-group">
+                <label>Upload Gambar Kode QRIS (PNG/JPG)</label>
+                <label class="qris-dropzone" for="qris-file-input">
+                  <input type="file" id="qris-file-input" accept="image/*" class="hidden" onchange="handleQrisFileUpload(event)" />
+                  <strong style="display:block;font-size:13.5px;color:var(--sage-dark);">Klik untuk memilih gambar QRIS dari perangkat</strong>
+                  <span style="font-size:12px;color:var(--charcoal-muted);">Mendukung PNG, JPG, WEBP • Langsung tersimpan ke sistem pembayaran</span>
+                </label>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Simpan Pengaturan QRIS</button>
+                <button type="button" class="btn-secondary" onclick="resetQrisDefault()">Gunakan QRIS Default LoopIn</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card-panel">
+            <h2 class="card-title" style="margin-bottom: 14px;">Pratinjau QRIS di Halaman Pembayaran</h2>
+            <div class="qris-preview-card">
+              <span class="badge-sage" style="margin-bottom: 10px;">QRIS Aktif • Siap Menerima Pembayaran</span>
+              <h3 id="preview-qris-merchant" style="font-family:var(--font-heading);font-size:18px;margin-bottom:4px;">LoopIn — lovedbythia</h3>
+              <p id="preview-qris-nmid" style="font-size:12px;color:var(--charcoal-muted);margin-bottom:14px;">NMID: ID102600889124</p>
+              <div id="seller-qris-preview-img-wrap" style="display:flex;justify-content:center;padding:14px;background:var(--bg-warm-oat);border-radius:14px;border:1px solid var(--neutral-taupe);"></div>
+              <p style="font-size:11.5px;color:var(--charcoal-muted);margin-top:12px;">Gambar ini akan tampil otomatis saat pembeli memilih metode bayar QRIS.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PROFIL PENJUAL (HALAMAN TERPISAH KHUSUS SELLER, SELARAS DENGAN GOOGLE DRIVE) -->
+      <section id="tab-profile" class="tab-panel">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Profil Toko Penjual</h1>
+            <p class="page-subtitle">Halaman profil khusus seller yang disesuaikan dengan standar kurasi LoopIn.</p>
+          </div>
+          <button class="btn-primary" onclick="saveSellerProfile()">Simpan Perubahan Profil</button>
+        </div>
+
+        <div class="profile-banner-card">
+          <div class="profile-sage-banner">
+            <div>
+              <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(35,40,34,0.22);padding:4px 12px;border-radius:99px;font-size:11px;font-weight:600;">
+                <span style="width:6px;height:6px;border-radius:50%;background:var(--amber-cheerful);"></span>
+                Verified Circular Seller
+              </span>
+              <h2 id="profile-display-name" style="font-family:var(--font-heading);font-size:26px;font-weight:700;margin-top:8px;">lovedbythia</h2>
+              <p id="profile-display-city" style="font-size:13px;opacity:0.9;">Kota Surabaya, Jawa Timur • Bergabung sejak 2025</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge-sage" style="background:rgba(255,255,255,0.2);color:#fff;">J&T Express</span>
+              <span class="badge-sage" style="background:rgba(255,255,255,0.2);color:#fff;">JNE</span>
+              <span class="badge-sage" style="background:rgba(255,255,255,0.2);color:#fff;">Lion Parcel</span>
+              <span class="badge-sage" style="background:rgba(255,255,255,0.2);color:#fff;">Ambil Sendiri</span>
+            </div>
+          </div>
+
+          <div class="profile-identity-body">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div id="profile-avatar-large" style="width:74px;height:74px;border-radius:18px;background:var(--sage-light);border:2px solid var(--sage-ground);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:26px;font-weight:700;color:var(--sage-dark);flex-shrink:0;">LT</div>
+              <div>
+                <p id="profile-bio-preview" style="font-size:13px;color:var(--deep-charcoal);line-height:1.55;">
+                  Kurasi pakaian preloved earth-tone & vintage pilihan di Surabaya. Semua item telah dicuci bersih, disetrika uap, dan siap pakai.
+                </p>
+                <p id="profile-address-preview" style="font-size:12px;color:var(--charcoal-muted);margin-top:6px;">
+                  📍 Jl. Dharmawangsa No. 45, Gubeng, Surabaya
+                </p>
+              </div>
+            </div>
+
+            <div class="profile-metrics-strip">
+              <div class="metric-mini-box">
+                <span style="font-size:11px;color:var(--charcoal-muted);font-weight:600;">Rating Toko</span>
+                <strong style="display:block;font-family:var(--font-heading);font-size:22px;margin-top:4px;">4.9 ★</strong>
+                <span style="font-size:11px;color:var(--sage-dark);">98% Chat Dibalas</span>
+              </div>
+              <div class="metric-mini-box">
+                <span style="font-size:11px;color:var(--charcoal-muted);font-weight:600;">Produk Terjual</span>
+                <strong id="profile-sold-stat" style="display:block;font-family:var(--font-heading);font-size:22px;margin-top:4px;">39</strong>
+                <span style="font-size:11px;color:var(--charcoal-muted);">Total item tersirkulasi</span>
+              </div>
+              <div class="metric-mini-box">
+                <span style="font-size:11px;color:var(--charcoal-muted);font-weight:600;">Emisi Hemat</span>
+                <strong style="display:block;font-family:var(--font-heading);font-size:22px;margin-top:4px;color:var(--sage-dark);">48.5 kg</strong>
+                <span style="font-size:11px;color:var(--charcoal-muted);">CO₂e terselamatkan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h2 class="card-title" style="margin-bottom: 16px;">Informasi Operasional & Alamat Toko</h2>
+          <form class="form-grid-2">
+            <div class="form-group">
+              <label>Nama Toko *</label>
+              <input type="text" id="prof-store-name" class="loopin-input" value="lovedbythia" required />
+            </div>
+            <div class="form-group">
+              <label>Email Admin Toko *</label>
+              <input type="email" id="prof-store-email" class="loopin-input" value="lovedbythia@loopin.id" required />
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp Toko *</label>
+              <input type="text" id="prof-store-wa" class="loopin-input" value="6281234567890" required />
+            </div>
+            <div class="form-group">
+              <label>Kota / Titik Pickup *</label>
+              <input type="text" id="prof-store-city" class="loopin-input" value="Kota Surabaya, Jawa Timur" required />
+            </div>
+            <div class="form-group full-span">
+              <label>Alamat Lengkap Penjemputan Kurir & Self-Pickup *</label>
+              <input type="text" id="prof-store-address" class="loopin-input" value="Jl. Dharmawangsa No. 45, Gubeng, Surabaya" required />
+            </div>
+            <div class="form-group full-span">
+              <label>Bio & Konsep Kurasi Toko</label>
+              <textarea id="prof-store-bio" rows="3" class="loopin-input">Kurasi pakaian preloved earth-tone & vintage pilihan di Surabaya. Semua item telah dicuci bersih, disetrika uap, dan siap pakai.</textarea>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD / EDIT PRODUK ==================== -->
+  <div id="product-modal" class="modal-backdrop hidden">
+    <div class="modal-box large">
+      <div class="modal-header">
+        <h2 id="product-modal-title">Upload Produk Baru</h2>
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+      </div>
+      <form id="product-form" onsubmit="saveProduct(event)">
+        <input type="hidden" id="prod-id" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Nama Produk *</label>
+            <input type="text" id="prod-name" class="loopin-input" placeholder="Contoh: Cream Knit Cardigan" required />
+          </div>
+          <div class="form-group">
+            <label>Kategori *</label>
+            <select id="prod-category" class="loopin-input" required>
+              <option value="Atasan">Atasan</option>
+              <option value="Bawahan">Bawahan</option>
+              <option value="Gaun">Gaun</option>
+              <option value="Jaket & Luaran">Jaket & Luaran</option>
+              <option value="Aksesori & Tas">Aksesori & Tas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ukuran & Kondisi *</label>
+            <input type="text" id="prod-condition" class="loopin-input" placeholder="M • Sangat Baik" required />
+          </div>
+          <div class="form-group">
+            <label>Harga (Rp) *</label>
+            <input type="number" id="prod-price" class="loopin-input" min="1000" step="500" placeholder="35000" required />
+          </div>
+          <div class="form-group">
+            <label>Stok * (Stok 0 otomatis masuk tab Habis)</label>
+            <input type="number" id="prod-stock" class="loopin-input" min="0" value="1" required />
+          </div>
+          <div class="form-group">
+            <label>Status Produk *</label>
+            <select id="prod-status" class="loopin-input">
+              <option value="live">Live (Tampil di Toko)</option>
+              <option value="archived">Arsip (Disembunyikan)</option>
+            </select>
+          </div>
+          <div class="form-group full-span">
+            <label>Upload Foto Produk (atau pilih preset di bawah)</label>
+            <input type="file" id="prod-file-input" accept="image/*" class="loopin-input" onchange="handleProductImageUpload(event)" />
+            <input type="hidden" id="prod-image" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button type="button" class="subfilter-chip" onclick="setPresetImage('prod_1')">Foto 1 (Cardigan)</button>
+              <button type="button" class="subfilter-chip" onclick="setPresetImage('prod_2')">Foto 2 (Floral Top)</button>
+              <button type="button" class="subfilter-chip" onclick="setPresetImage('prod_3')">Foto 3 (Cable Knit)</button>
+              <button type="button" class="subfilter-chip" onclick="setPresetImage('prod_4')">Foto 4 (Olive Knit)</button>
+            </div>
+          </div>
+          <div class="form-group full-span">
+            <label>Deskripsi Produk *</label>
+            <textarea id="prod-desc" rows="3" class="loopin-input" placeholder="Jelaskan detail bahan, ukuran, dan kondisi..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeProductModal()">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KONFIRMASI ARSIP / HAPUS ==================== -->
+  <div id="confirm-action-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 400px; text-align:center;">
+      <h2 id="confirm-modal-title" style="font-family:var(--font-heading);font-size:20px;margin-bottom:8px;">Konfirmasi</h2>
+      <p id="confirm-modal-desc" style="font-size:13.5px;color:var(--charcoal-muted);margin-bottom:20px;"></p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="btn-secondary" onclick="closeConfirmModal()">Batal</button>
+        <button class="btn-primary" id="confirm-modal-yes-btn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PROMOSI / VOUCHER ==================== -->
+  <div id="promo-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="promo-modal-title">Buat Voucher & Promosi</h2>
+        <button class="modal-close" onclick="closePromoModal()">✕</button>
+      </div>
+      <form onsubmit="savePromo(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="promo-id" />
+        <div class="form-group">
+          <label>Kode Voucher *</label>
+          <input type="text" id="promo-code" class="loopin-input" placeholder="LOOPINHEMAT10" style="text-transform:uppercase;" required />
+        </div>
+        <div class="form-group">
+          <label>Nama Kampanye Promosi *</label>
+          <input type="text" id="promo-title" class="loopin-input" placeholder="Diskon Akhir Pekan Preloved" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Nominal Potongan (Rp) *</label>
+            <input type="number" id="promo-discount" class="loopin-input" min="1000" step="1000" value="10000" required />
+          </div>
+          <div class="form-group">
+            <label>Minimal Belanja (Rp) *</label>
+            <input type="number" id="promo-min" class="loopin-input" min="0" step="5000" value="30000" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Kuota Pemakaian *</label>
+          <input type="number" id="promo-quota" class="loopin-input" min="1" value="50" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closePromoModal()">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Promosi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TARIK DANA ==================== -->
+  <div id="withdraw-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Tarik Dana Penghasilan</h2>
+        <button class="modal-close" onclick="closeWithdrawModal()">✕</button>
+      </div>
+      <form onsubmit="processWithdraw(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label>Saldo Dapat Ditarik</label>
+          <input type="text" id="withdraw-available-display" class="loopin-input" readonly />
+        </div>
+        <div class="form-group">
+          <label>Nominal Penarikan (Rp) *</label>
+          <input type="number" id="withdraw-amount" class="loopin-input" min="10000" step="5000" placeholder="50000" required />
+        </div>
+        <div class="form-group">
+          <label>Rekening / E-Wallet Tujuan</label>
+          <select id="withdraw-bank" class="loopin-input">
+            <option value="Bank BCA •••• 8821 (a.n. Thia Putri)">Bank BCA •••• 8821 (a.n. Thia Putri)</option>
+            <option value="Bank Mandiri •••• 1190 (a.n. Thia Putri)">Bank Mandiri •••• 1190 (a.n. Thia Putri)</option>
+            <option value="GoPay / OVO 0812-3456-7890">GoPay / OVO 0812-3456-7890</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeWithdrawModal()">Batal</button>
+          <button type="submit" class="btn-primary">Konfirmasi Penarikan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INVOICE & LACAK PAKET ==================== -->
+  <div id="invoice-modal" class="modal-backdrop hidden">
+    <div class="modal-box large">
+      <div class="modal-header">
+        <h2>Invoice Resmi & Pelacakan Paket</h2>
+        <button class="modal-close" onclick="closeInvoiceModal()">✕</button>
+      </div>
+      <div id="invoice-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeInvoiceModal()">Tutup</button>
+        <button type="button" class="btn-secondary" id="modal-share-social-btn">Bagikan</button>
+        <a href="#" target="_blank" class="btn-wa-send" id="modal-wa-invoice-btn">Kirim PDF ke WhatsApp</a>
+        <button type="button" class="btn-primary" id="download-invoice-pdf-btn">Unduh Invoice PDF</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="js/shared.js"></script>
+  <script src="js/seller.js"></script>
+</body>
+</html>
